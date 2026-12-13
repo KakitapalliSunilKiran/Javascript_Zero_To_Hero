@@ -1,0 +1,2585 @@
+# JavaScript Zero to Hero – Part 2
+## Complete Notes: From Basics to Advanced
+
+---
+
+# 1. Relationship Between JavaScript and HTML
+
+JavaScript is a programming language that adds dynamic behavior and interactivity to web applications.
+
+HTML provides the structure of a webpage, CSS provides styling, and JavaScript provides functionality.
+
+### Why do we need HTML?
+
+JavaScript running inside a browser interacts with webpage elements through the DOM (Document Object Model).
+
+For example:
+- HTML creates a button.
+- CSS styles the button.
+- JavaScript handles the button click.
+
+**Example:**
+
+HTML file (index.html):
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Demo</title>
+</head>
+<body>
+
+    <h1 id="heading">Welcome</h1>
+
+    <button onclick="changeText()">
+        Click Me
+    </button>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+```
+
+JavaScript file (script.js):
+
+```javascript
+function changeText() {
+    document.getElementById("heading").innerHTML =
+        "Welcome to JavaScript!";
+}
+```
+
+**Important points:**
+- JavaScript does not require HTML to execute.
+- JavaScript can run independently using environments like Node.js.
+- In a browser, JavaScript commonly interacts with HTML through the DOM.
+- The `<script>` tag is used to include JavaScript in an HTML page.
+
+---
+
+# 2. Data Types in JavaScript
+
+### Definition
+
+Data types define the type of value that a variable can store.
+
+Examples:
+- Number – numerical values.
+- String – text.
+- Boolean – true or false.
+- Object – key-value pairs.
+
+JavaScript is a **dynamically typed programming language**.
+
+This means we don't need to explicitly declare the data type of a variable. JavaScript determines the type based on the assigned value.
+
+### Example
+
+```javascript
+let a = 10;
+let name = "Sunil";
+let status = true;
+
+console.log(typeof a);       // number
+console.log(typeof name);    // string
+console.log(typeof status);  // boolean
+```
+
+## 2.1 Classification of Data Types
+
+JavaScript data types are broadly classified into two categories.
+
+**1. Primitive Data Types**
+- Number
+- String
+- Boolean
+- Undefined
+- Null
+- BigInt
+- Symbol
+
+**2. Non-Primitive Data Types**
+- Object
+- Array
+- Function
+
+## 2.2 Primitive Data Types
+
+### 1. Number
+
+Used to store integer and decimal values.
+
+```javascript
+let age = 25;
+let salary = 45000.50;
+let temperature = -10;
+
+console.log(typeof age);         // number
+console.log(typeof salary);      // number
+console.log(typeof temperature); // number
+```
+
+**Important:** JavaScript uses one general-purpose Number type for both integers and floating-point numbers.
+
+### 2. String
+
+Used to store textual information.
+
+Strings can be declared using:
+- Single quotes
+- Double quotes
+- Backticks (Template literals)
+
+```javascript
+let firstName = "Sunil";
+let lastName = 'Kiran';
+
+let message = `Welcome to JavaScript`;
+
+let fullName = firstName + " " + lastName;
+
+console.log(fullName); // Sunil Kiran
+```
+
+**Template literals:**
+
+```javascript
+let name = "Sunil";
+let course = "JavaScript";
+
+console.log(`Hello ${name}, welcome to ${course}`);
+```
+
+Output:
+
+```text
+Hello Sunil, welcome to JavaScript
+```
+
+### 3. Boolean
+
+A Boolean represents only two values:
+
+- true
+- false
+
+```javascript
+let isEmployee = true;
+let isMarried = false;
+
+console.log(typeof isEmployee); // boolean
+```
+
+**Real-time example:**
+
+```javascript
+let age = 22;
+
+let eligible = age >= 18;
+
+console.log(eligible); // true
+```
+
+### 4. Undefined
+
+A variable is undefined when it has been declared but has not been assigned a value.
+
+```javascript
+let course;
+
+console.log(course);        // undefined
+console.log(typeof course); // undefined
+```
+
+### 5. Null
+
+Null represents the intentional absence of a value.
+
+```javascript
+let user = null;
+
+console.log(user);        // null
+console.log(typeof user); // object
+```
+
+**Important interview point:**
+
+`typeof null` returns `"object"` because of a historical JavaScript behavior. It is not an indication that null is actually an object.
+
+### 6. BigInt
+
+BigInt is used to represent integers larger than the maximum safe integer supported by Number.
+
+```javascript
+let a = 12345678901234567890n;
+
+let b = BigInt("12345678901234567890");
+
+console.log(a);
+console.log(typeof a); // bigint
+```
+
+### 7. Symbol
+
+Symbol creates unique identifiers.
+
+Even if two symbols have the same description, they are unique.
+
+```javascript
+let id1 = Symbol("id");
+let id2 = Symbol("id");
+
+console.log(id1 === id2); // false
+
+console.log(typeof id1);  // symbol
+```
+
+## 2.3 Non-Primitive Data Types
+
+### 1. Object
+
+An object stores data in key-value pairs.
+
+```javascript
+let student = {
+    id: 101,
+    name: "Sunil",
+    age: 25,
+    course: "JavaScript"
+};
+
+console.log(student.name);   // Sunil
+console.log(student.course); // JavaScript
+
+console.log(typeof student); // object
+```
+
+**Real-time example: Employee details**
+
+```javascript
+let employee = {
+    id: 101,
+    name: "Rahul",
+    salary: 50000,
+    department: "IT"
+};
+
+console.log(employee.name);
+console.log(employee.salary);
+```
+
+### 2. Array
+
+An array stores multiple values in a single variable.
+
+```javascript
+let courses = [
+    "Java",
+    "Python",
+    "JavaScript",
+    "React"
+];
+
+console.log(courses[0]); // Java
+console.log(courses[1]); // Python
+
+console.log(typeof courses); // object
+
+console.log(Array.isArray(courses)); // true
+```
+
+**Important:** Arrays are technically objects in JavaScript.
+
+### 3. Function
+
+A function is a reusable block of code that performs a particular task.
+
+```javascript
+function add(a, b) {
+    return a + b;
+}
+
+console.log(add(10, 20)); // 30
+
+console.log(typeof add); // function
+```
+
+## 2.4 Important Interview Points
+
+| Concept | Result |
+|---|---|
+| typeof 10 | number |
+| typeof "Hello" | string |
+| typeof true | boolean |
+| typeof undefined | undefined |
+| typeof null | object |
+| typeof [] | object |
+| typeof {} | object |
+| typeof function(){} | function |
+
+---
+
+# 3. Operators in JavaScript
+
+### Definition
+
+Operators are special symbols or keywords used to perform operations on variables and values.
+
+```javascript
+let a = 10;
+let b = 20;
+
+let result = a + b;
+
+console.log(result); // 30
+```
+
+Here, `+` is an operator used to add two numbers.
+
+## 3.1 Arithmetic Operators
+
+Used to perform mathematical calculations.
+
+| Operator | Description | Example | Result |
+|---|---|---|---|
+| + | Addition | 10 + 5 | 15 |
+| - | Subtraction | 10 - 5 | 5 |
+| * | Multiplication | 10 * 5 | 50 |
+| / | Division | 10 / 5 | 2 |
+| % | Modulus | 10 % 3 | 1 |
+| ** | Exponentiation | 2 ** 3 | 8 |
+| ++ | Increment | a++ | +1 |
+| -- | Decrement | a-- | -1 |
+
+Example:
+
+```javascript
+let a = 10;
+let b = 3;
+
+console.log(a + b);  // 13
+console.log(a - b);  // 7
+console.log(a * b);  // 30
+console.log(a / b);  // 3.333...
+console.log(a % b);  // 1
+console.log(a ** b); // 1000
+```
+
+### Pre-increment vs Post-increment
+
+**Post-increment:**
+
+```javascript
+let a = 10;
+
+console.log(a++); // 10
+console.log(a);   // 11
+```
+
+First, the current value is returned, then increment happens.
+
+**Pre-increment:**
+
+```javascript
+let a = 10;
+
+console.log(++a); // 11
+console.log(a);   // 11
+```
+
+First, increment happens, then the updated value is returned.
+
+The same concept applies to pre-decrement and post-decrement.
+
+## 3.2 Assignment Operators
+
+Used to assign or update variable values.
+
+| Operator | Example | Equivalent |
+|---|---|---|
+| = | a = 10 | Assign 10 |
+| += | a += 5 | a = a + 5 |
+| -= | a -= 5 | a = a - 5 |
+| *= | a *= 5 | a = a * 5 |
+| /= | a /= 5 | a = a / 5 |
+| %= | a %= 5 | a = a % 5 |
+| **= | a **= 2 | a = a ** 2 |
+
+Example:
+
+```javascript
+let a = 10;
+
+a += 5;
+console.log(a); // 15
+
+a -= 3;
+console.log(a); // 12
+
+a *= 2;
+console.log(a); // 24
+
+a /= 4;
+console.log(a); // 6
+```
+
+## 3.3 Comparison Operators
+
+Used to compare two values.
+
+Comparison operators return a Boolean value.
+
+| Operator | Description | Example | Result |
+|---|---|---|---|
+| == | Loose equality | 10 == "10" | true |
+| === | Strict equality | 10 === "10" | false |
+| != | Loose inequality | 10 != 20 | true |
+| !== | Strict inequality | 10 !== "10" | true |
+| > | Greater than | 10 > 5 | true |
+| < | Less than | 10 < 5 | false |
+| >= | Greater/equal | 10 >= 10 | true |
+| <= | Less/equal | 10 <= 5 | false |
+
+### Difference between == and ===
+
+**Double equals (==)**
+
+Compares values after performing type conversion when necessary.
+
+```javascript
+console.log(10 == "10"); // true
+console.log(10 == 10);   // true
+console.log(10 == "20"); // false
+```
+
+**Triple equals (===)**
+
+Compares both value and data type without automatic type conversion.
+
+```javascript
+console.log(10 === "10"); // false
+console.log(10 === 10);   // true
+console.log(10 === 20);   // false
+```
+
+**Best practice:** Prefer `===` and `!==` in most application code.
+
+## 3.4 Logical Operators
+
+Used to combine multiple conditions.
+
+| Operator | Description | Example |
+|---|---|---|
+| && | Logical AND | a > 5 && b > 10 |
+| \|\| | Logical OR | a > 5 \|\| b > 10 |
+| ! | Logical NOT | !(a > 5) |
+
+**AND (&&)**
+
+Returns true only when both conditions are true.
+
+```javascript
+let age = 25;
+let salary = 50000;
+
+console.log(age >= 18 && salary >= 30000);
+// true
+```
+
+**OR (||)**
+
+Returns true when at least one condition is true.
+
+```javascript
+let age = 16;
+let hasPermission = true;
+
+console.log(age >= 18 || hasPermission);
+// true
+```
+
+**NOT (!)**
+
+Reverses the Boolean result.
+
+```javascript
+let isLoggedIn = false;
+
+console.log(!isLoggedIn); // true
+```
+
+Truth table:
+
+| A | B | A && B | A \|\| B |
+|---|---|---|---|
+| true | true | true | true |
+| true | false | false | true |
+| false | true | false | true |
+| false | false | false | false |
+
+## 3.5 Ternary Operator
+
+A shorter alternative to if-else.
+
+Syntax:
+
+```javascript
+condition ? expressionIfTrue : expressionIfFalse;
+```
+
+Example:
+
+```javascript
+let age = 20;
+
+let result = age >= 18 ? "Eligible" : "Not Eligible";
+
+console.log(result);
+```
+
+Real-time example: Student result.
+
+```javascript
+let marks = 75;
+
+let status = marks >= 35 ? "Pass" : "Fail";
+
+console.log(status); // Pass
+```
+
+## 3.6 Bitwise Operators
+
+Perform operations on the binary representation of numbers.
+
+| Operator | Description |
+|---|---|
+| & | AND |
+| \| | OR |
+| ^ | XOR |
+| ~ | NOT |
+| << | Left shift |
+| >> | Sign-propagating right shift |
+| >>> | Zero-fill right shift |
+
+Example:
+
+```javascript
+let a = 5; // 0101
+let b = 3; // 0011
+
+console.log(a & b); // 1
+console.log(a | b); // 7
+console.log(a ^ b); // 6
+```
+
+## 3.7 String Operators
+
+The + operator can concatenate strings.
+
+```javascript
+let firstName = "Sunil";
+let lastName = "Kiran";
+
+let fullName = firstName + " " + lastName;
+
+console.log(fullName); // Sunil Kiran
+```
+
+Using +=:
+
+```javascript
+let message = "Hello";
+
+message += " JavaScript";
+
+console.log(message); // Hello JavaScript
+```
+
+## 3.8 Type Operators
+
+### typeof
+
+Returns the data type of a value.
+
+```javascript
+console.log(typeof 10);           // number
+console.log(typeof "Sunil");      // string
+console.log(typeof true);         // boolean
+console.log(typeof undefined);    // undefined
+console.log(typeof {});           // object
+console.log(typeof function(){}); // function
+```
+
+### instanceof
+
+Checks whether an object belongs to a particular constructor's prototype chain.
+
+```javascript
+let arr = [10, 20, 30];
+
+console.log(arr instanceof Array);  // true
+console.log(arr instanceof Object); // true
+```
+
+## 3.9 Nullish Coalescing Operator (??)
+
+Returns the right-hand value only when the left-hand value is null or undefined.
+
+```javascript
+let username = null;
+
+let result = username ?? "Guest";
+
+console.log(result); // Guest
+```
+
+**Difference between || and ??**
+
+```javascript
+let a = 0;
+
+console.log(a || 100); // 100
+console.log(a ?? 100); // 0
+```
+
+Why?
+
+- `||` considers all falsy values.
+- `??` considers only null and undefined.
+
+## 3.10 Optional Chaining (?.)
+
+Safely accesses properties of objects that might be null or undefined.
+
+```javascript
+let student = {
+    name: "Sunil",
+    address: {
+        city: "Hyderabad"
+    }
+};
+
+console.log(student.address?.city);
+// Hyderabad
+
+console.log(student.contact?.phone);
+// undefined
+```
+
+Without optional chaining, accessing a property on undefined or null can throw a TypeError.
+
+### Quick Revision
+
+| Category | Operators |
+|---|---|
+| Arithmetic | + - * / % ** ++ -- |
+| Assignment | = += -= *= /= %= **= |
+| Comparison | == === != !== > < >= <= |
+| Logical | && \|\| ! |
+| Ternary | ? : |
+| Bitwise | & \| ^ ~ << >> >>> |
+| String | +, += |
+| Type | typeof, instanceof |
+| Nullish | ?? |
+| Optional chaining | ?. |
+
+---
+
+# 4. Loops in JavaScript
+
+### Definition
+
+Loops are used to execute a block of code repeatedly until a specified condition becomes false.
+
+For example, instead of writing console.log() ten times, we can use a loop.
+
+JavaScript supports:
+
+1. for loop
+2. while loop
+3. do...while loop
+4. for...of loop
+5. for...in loop
+6. forEach() method
+
+## 4.1 for Loop
+
+Used when we know how many times we want to execute a block of code.
+
+Syntax:
+
+```javascript
+for (initialization; condition; increment/decrement) {
+    // Statements
+}
+```
+
+Example:
+
+```javascript
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+4
+5
+```
+
+How does it work?
+
+1. Initialization: Executes only once.
+2. Condition: Checks whether the condition is true.
+3. Statements: Executes the loop body.
+4. Increment/decrement: Updates the variable.
+
+Real-time example: Display employee IDs.
+
+```javascript
+for (let id = 101; id <= 105; id++) {
+    console.log("Employee ID: " + id);
+}
+```
+
+## 4.2 while Loop
+
+Executes a block of code as long as the specified condition is true.
+
+Syntax:
+
+```javascript
+while (condition) {
+    // Statements
+}
+```
+
+Example:
+
+```javascript
+let i = 1;
+
+while (i <= 5) {
+    console.log(i);
+    i++;
+}
+```
+
+Real-time example: ATM withdrawal.
+
+```javascript
+let balance = 5000;
+let withdrawal = 1000;
+
+while (balance >= withdrawal) {
+
+    console.log("Withdrawal successful: " + withdrawal);
+
+    balance = balance - withdrawal;
+
+    console.log("Remaining balance: " + balance);
+}
+```
+
+The loop continues as long as the account has enough balance for another withdrawal.
+
+## 4.3 do...while Loop
+
+Executes the block of code at least once, even if the condition is false.
+
+Syntax:
+
+```javascript
+do {
+    // Statements
+} while (condition);
+```
+
+Example:
+
+```javascript
+let i = 1;
+
+do {
+    console.log(i);
+    i++;
+} while (i <= 5);
+```
+
+Important difference:
+
+```javascript
+let i = 10;
+
+while (i <= 5) {
+    console.log("While loop");
+}
+```
+
+Output: No output.
+
+But:
+
+```javascript
+let i = 10;
+
+do {
+    console.log("Do while loop");
+} while (i <= 5);
+```
+
+Output:
+
+```text
+Do while loop
+```
+
+Because do...while executes the code before checking the condition.
+
+## 4.4 for...of Loop
+
+Used to iterate over iterable objects such as Arrays, Strings, Maps and Sets.
+
+Example: Array
+
+```javascript
+let fruits = ["Apple", "Banana", "Mango", "Orange"];
+
+for (let fruit of fruits) {
+    console.log(fruit);
+}
+```
+
+Example: String
+
+```javascript
+let name = "SUNIL";
+
+for (let ch of name) {
+    console.log(ch);
+}
+```
+
+## 4.5 for...in Loop
+
+Primarily used to iterate over the enumerable property keys of an object.
+
+Example:
+
+```javascript
+let employee = {
+    id: 101,
+    name: "Sunil",
+    salary: 50000,
+    department: "IT"
+};
+
+for (let key in employee) {
+    console.log(key + " : " + employee[key]);
+}
+```
+
+Output:
+
+```text
+id : 101
+name : Sunil
+salary : 50000
+department : IT
+```
+
+Here:
+- key represents the property name.
+- employee[key] represents the property value.
+
+## 4.6 forEach() Method
+
+forEach() is an array method used to execute a callback function for every element.
+
+```javascript
+let numbers = [10, 20, 30, 40, 50];
+
+numbers.forEach(function(num) {
+    console.log(num);
+});
+```
+
+Using arrow function:
+
+```javascript
+numbers.forEach(num => console.log(num));
+```
+
+Real-time example: Student marks.
+
+```javascript
+let students = [
+    { name: "Rahul", marks: 85 },
+    { name: "Priya", marks: 90 },
+    { name: "Sunil", marks: 95 }
+];
+
+students.forEach(student => {
+    console.log(student.name + " scored " + student.marks);
+});
+```
+
+## 4.7 Difference Between Loops
+
+| Loop | Purpose |
+|---|---|
+| for | When number of iterations is known |
+| while | When iterations depend on a condition |
+| do...while | Executes at least once |
+| for...of | Iterates over iterable values |
+| for...in | Iterates over object property keys |
+| forEach | Executes callback for each array element |
+
+## 4.8 break and continue
+
+**break:** Terminates the loop completely.
+
+```javascript
+for (let i = 1; i <= 10; i++) {
+
+    if (i === 5) {
+        break;
+    }
+
+    console.log(i);
+}
+```
+
+Output: 1, 2, 3, 4.
+
+**continue:** Skips the current iteration and moves to the next iteration.
+
+```javascript
+for (let i = 1; i <= 5; i++) {
+
+    if (i === 3) {
+        continue;
+    }
+
+    console.log(i);
+}
+```
+
+Output: 1, 2, 4, 5.
+
+---
+
+# 5. Important Array Methods
+
+JavaScript provides several built-in methods to process and manipulate arrays.
+
+## 5.1 map()
+
+Creates a new array by transforming every element of the original array.
+
+```javascript
+let numbers = [1, 2, 3, 4];
+
+let result = numbers.map(num => num * 2);
+
+console.log(result);
+// [2, 4, 6, 8]
+```
+
+Real-time example: Calculate employee salary after a bonus.
+
+```javascript
+let salaries = [30000, 40000, 50000];
+
+let updatedSalaries = salaries.map(salary => salary + 5000);
+
+console.log(updatedSalaries);
+// [35000, 45000, 55000]
+```
+
+## 5.2 filter()
+
+Returns a new array containing elements that satisfy a condition.
+
+```javascript
+let numbers = [10, 15, 20, 25, 30];
+
+let result = numbers.filter(num => num > 20);
+
+console.log(result);
+// [25, 30]
+```
+
+Real-time example: Find students who passed.
+
+```javascript
+let students = [
+    { name: "Rahul", marks: 85 },
+    { name: "Priya", marks: 25 },
+    { name: "Sunil", marks: 95 }
+];
+
+let passed = students.filter(student => student.marks >= 35);
+
+console.log(passed);
+```
+
+## 5.3 find()
+
+Returns the first element that satisfies the condition.
+
+```javascript
+let employees = [
+    { id: 101, name: "Rahul" },
+    { id: 102, name: "Sunil" },
+    { id: 103, name: "Priya" }
+];
+
+let employee = employees.find(emp => emp.id === 102);
+
+console.log(employee);
+```
+
+## 5.4 reduce()
+
+Reduces all array elements into a single value.
+
+```javascript
+let numbers = [10, 20, 30, 40];
+
+let total = numbers.reduce((sum, num) => {
+    return sum + num;
+}, 0);
+
+console.log(total); // 100
+```
+
+Real-time example: Shopping cart total.
+
+```javascript
+let cart = [
+    { product: "Laptop", price: 50000 },
+    { product: "Mouse", price: 1000 },
+    { product: "Keyboard", price: 2000 }
+];
+
+let total = cart.reduce((sum, item) => {
+    return sum + item.price;
+}, 0);
+
+console.log("Cart Total:", total);
+// 53000
+```
+
+**Important difference:**
+
+| Method | Purpose |
+|---|---|
+| map() | Transforms elements |
+| filter() | Filters elements |
+| find() | Finds the first matching element |
+| reduce() | Combines elements into one value |
+| forEach() | Executes a function for each element |
+
+---
+
+# 6. Callbacks in JavaScript
+
+### Definition
+
+A callback is a function passed as an argument to another function, which can be executed later.
+
+In simple words, we pass one function to another function.
+
+Example:
+
+```javascript
+function greet() {
+    console.log("I am in greet");
+}
+
+function execute(sample) {
+    sample();
+}
+
+execute(greet);
+```
+
+Output:
+
+```text
+I am in greet
+```
+
+Explanation:
+
+1. greet is a function.
+2. We pass greet as an argument to execute().
+3. execute receives it through the sample parameter.
+4. sample() invokes the greet function.
+
+**Important:** We pass the function name without parentheses because we are passing the function itself, not executing it immediately.
+
+## 6.1 Callback with Parameters
+
+```javascript
+function addition(a, b, callback) {
+
+    let result = a + b;
+
+    callback(result);
+}
+
+function display(result) {
+    console.log("Addition result:", result);
+}
+
+addition(10, 20, display);
+```
+
+Output:
+
+```text
+Addition result: 30
+```
+
+## 6.2 Callback Using Anonymous Function
+
+We can directly pass a function without creating a separate named function.
+
+```javascript
+function calculate(a, b, callback) {
+
+    let result = a * b;
+
+    callback(result);
+}
+
+calculate(10, 5, function(result) {
+    console.log("Multiplication:", result);
+});
+```
+
+## 6.3 Callback Using Arrow Function
+
+```javascript
+function add(a, b, callback) {
+    callback(a * b);
+}
+
+add(10, 20, (result) => {
+    console.log(result);
+});
+```
+
+## 6.4 Callback with setTimeout()
+
+setTimeout() is a built-in JavaScript function used to execute a callback after a specified delay.
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+    console.log("Executed after 3 seconds");
+}, 3000);
+
+console.log("End");
+```
+
+Output:
+
+```text
+Start
+End
+Executed after 3 seconds
+```
+
+**Why?**
+
+JavaScript does not wait for the timer to finish. It continues executing the remaining statements.
+
+The callback executes after the timer expires and the event loop schedules it for execution.
+
+## 6.5 Real-Time Example: Order Processing Using Callbacks
+
+Imagine an e-commerce application.
+
+When a customer purchases a laptop:
+
+1. Place the order.
+2. Process the payment.
+3. Update inventory.
+4. Ship the product.
+5. Send notification.
+
+Each operation depends on the previous operation.
+
+```javascript
+function placeOrder(order, callback) {
+
+    console.log("Order placed successfully!");
+
+    setTimeout(() => {
+        callback({
+            orderId: 101,
+            product: order
+        });
+    }, 1000);
+}
+
+function processPayment(order, callback) {
+
+    console.log("Processing payment...");
+
+    setTimeout(() => {
+        callback(order);
+    }, 1000);
+}
+
+function updateInventory(order, callback) {
+
+    console.log("Updating inventory...");
+
+    setTimeout(() => {
+        callback(order);
+    }, 1000);
+}
+
+function shipOrder(order, callback) {
+
+    console.log("Shipping order...");
+
+    setTimeout(() => {
+        callback(order);
+    }, 1000);
+}
+
+function sendNotification(order, callback) {
+
+    console.log("Sending notification...");
+
+    setTimeout(() => {
+        callback("Order confirmation sent!");
+    }, 1000);
+}
+
+placeOrder("Laptop", function(order) {
+
+    processPayment(order, function(order) {
+
+        updateInventory(order, function(order) {
+
+            shipOrder(order, function(order) {
+
+                sendNotification(order, function(message) {
+
+                    console.log(message);
+
+                    console.log("Order processing completed!");
+
+                });
+
+            });
+
+        });
+
+    });
+
+});
+```
+
+This example demonstrates callback nesting.
+
+---
+
+# 7. Callback Hell in JavaScript
+
+### Definition
+
+Callback Hell occurs when multiple callbacks are nested inside one another, making code difficult to read, understand, debug and maintain.
+
+Example:
+
+```javascript
+placeOrder("Laptop", function(order) {
+
+    processPayment(order, function(order) {
+
+        updateInventory(order, function(order) {
+
+            shipOrder(order, function(order) {
+
+                sendNotification(order, function(message) {
+
+                    console.log(message);
+
+                });
+
+            });
+
+        });
+
+    });
+
+});
+```
+
+### Problems with Callback Hell
+
+1. Difficult to read and maintain.
+2. Difficult to debug.
+3. Multiple nested callbacks.
+4. Error handling becomes complicated.
+5. Inversion of Control.
+
+## 7.1 What is Inversion of Control?
+
+Inversion of Control means giving control of a particular operation to another function or component.
+
+Consider:
+
+```javascript
+function createOrder(cartId, callback) {
+
+    let orderId = 101;
+
+    callback(orderId);
+}
+
+createOrder(1001, function(orderId) {
+
+    proceedToPayment(orderId);
+
+});
+```
+
+Here, createOrder() is responsible for calling the callback.
+
+But what happens if:
+
+- The callback is never invoked?
+- The callback is invoked twice?
+- The callback is invoked with incorrect data?
+- The callback is invoked before the operation completes?
+
+The caller has handed over control of the next operation to another function.
+
+This is one of the problems that Promises help address.
+
+---
+
+# 8. Promises in JavaScript
+
+### Definition
+
+A Promise is an object that represents the eventual completion or failure of an asynchronous operation and its resulting value.
+
+In simple words:
+
+A Promise represents a value that may be available now, later, or never if the operation fails.
+
+Examples:
+- API calls
+- Payment processing
+- Database operations
+- File operations
+- Network requests
+
+## 8.1 Why Do We Need Promises?
+
+Consider an application where we need to:
+
+1. Create an order.
+2. Proceed to payment after the order is created.
+
+The second operation depends on the first operation.
+
+Using callbacks:
+
+```javascript
+function createOrder(cartId, callback) {
+
+    let orderId = 101;
+
+    callback(orderId);
+}
+
+createOrder(1001, function(orderId) {
+
+    proceedToPayment(orderId);
+
+});
+```
+
+With Promises:
+
+```javascript
+const promise = createOrder(cartId);
+
+promise.then(function(orderId) {
+
+    proceedToPayment(orderId);
+
+});
+```
+
+The Promise provides a standardized way to handle the result of an asynchronous operation.
+
+**Important:** A Promise does not automatically eliminate every possible control issue, but it provides a more structured mechanism than passing callbacks.
+
+## 8.2 Three States of a Promise
+
+A Promise has three states:
+
+1. Pending – Initial state; operation is not completed.
+2. Fulfilled – Operation completed successfully.
+3. Rejected – Operation failed.
+
+<pre>
+          Pending
+          /     \
+         /       \
+   Fulfilled   Rejected
+   (Success)   (Failure)
+</pre>
+
+Once a Promise is fulfilled or rejected, it is settled and cannot change to another state.
+
+## 8.3 Creating a Promise
+
+Syntax:
+
+```javascript
+const promise = new Promise((resolve, reject) => {
+
+    // Asynchronous operation
+
+});
+```
+
+Here:
+- resolve() – Marks the Promise as fulfilled.
+- reject() – Marks the Promise as rejected.
+
+Example:
+
+```javascript
+const promise = new Promise((resolve, reject) => {
+
+    let success = true;
+
+    if (success) {
+        resolve("Operation Successful!");
+    } else {
+        reject("Operation Failed!");
+    }
+
+});
+
+promise
+    .then(result => console.log(result))
+    .catch(error => console.log(error));
+```
+
+Output:
+
+```text
+Operation Successful!
+```
+
+## 8.4 Promise with Real-Time Logic
+
+Example: Payment processing.
+
+```javascript
+function processPayment(amount) {
+
+    return new Promise((resolve, reject) => {
+
+        console.log("Processing payment...");
+
+        setTimeout(() => {
+
+            if (amount >= 100) {
+
+                resolve("Payment Successful!");
+
+            } else {
+
+                reject("Payment Failed! Minimum amount is 100.");
+
+            }
+
+        }, 2000);
+
+    });
+}
+
+processPayment(500)
+
+    .then(result => {
+        console.log(result);
+    })
+
+    .catch(error => {
+        console.log(error);
+    });
+```
+
+Output:
+
+```text
+Processing payment...
+Payment Successful!
+```
+
+## 8.5 Promise Methods
+
+### then()
+
+Executes when the Promise is fulfilled.
+
+```javascript
+Promise.resolve("Success")
+    .then(result => console.log(result));
+```
+
+### catch()
+
+Handles Promise rejection.
+
+```javascript
+Promise.reject("Something went wrong")
+    .catch(error => console.log(error));
+```
+
+### finally()
+
+Executes whether the Promise is fulfilled or rejected.
+
+```javascript
+Promise.resolve("Payment successful")
+
+    .then(result => console.log(result))
+
+    .catch(error => console.log(error))
+
+    .finally(() => {
+        console.log("Payment process completed");
+    });
+```
+
+## 8.6 Promise Chaining
+
+Promise chaining allows us to execute asynchronous operations sequentially.
+
+```javascript
+function createOrder() {
+
+    return new Promise((resolve) => {
+
+        setTimeout(() => {
+            resolve({ orderId: 101 });
+        }, 1000);
+
+    });
+
+}
+
+function processPayment(order) {
+
+    return new Promise((resolve) => {
+
+        setTimeout(() => {
+
+            resolve({
+                ...order,
+                paymentStatus: "SUCCESS"
+            });
+
+        }, 1000);
+
+    });
+
+}
+
+createOrder()
+
+    .then(order => {
+        console.log("Order Created:", order);
+        return processPayment(order);
+    })
+
+    .then(payment => {
+        console.log("Payment Completed:", payment);
+    })
+
+    .catch(error => {
+        console.log("Error:", error);
+    });
+```
+
+**Important:** Always return the next Promise inside a `.then()` callback when you want proper chaining.
+
+## 8.7 Promise.all()
+
+Executes multiple Promise operations concurrently and waits for all of them to fulfill.
+
+```javascript
+const p1 = Promise.resolve("User Details");
+const p2 = Promise.resolve("Order Details");
+const p3 = Promise.resolve("Payment Details");
+
+Promise.all([p1, p2, p3])
+
+    .then(results => {
+        console.log(results);
+    })
+
+    .catch(error => {
+        console.log(error);
+    });
+```
+
+Output:
+
+```text
+[
+  "User Details",
+  "Order Details",
+  "Payment Details"
+]
+```
+
+**Real-time scenario:** Loading user details, order history and payment history independently.
+
+If any input Promise rejects, Promise.all() rejects.
+
+## 8.8 Promise.allSettled()
+
+Waits for all Promises to settle, regardless of success or failure.
+
+```javascript
+const p1 = Promise.resolve("Success");
+const p2 = Promise.reject("Failed");
+const p3 = Promise.resolve("Completed");
+
+Promise.allSettled([p1, p2, p3])
+    .then(results => console.log(results));
+```
+
+Useful when we need the result of every independent operation.
+
+## 8.9 Promise.race()
+
+Returns the result of the first Promise to settle, whether fulfilled or rejected.
+
+```javascript
+const p1 = new Promise(resolve => {
+    setTimeout(() => resolve("API 1"), 2000);
+});
+
+const p2 = new Promise(resolve => {
+    setTimeout(() => resolve("API 2"), 1000);
+});
+
+Promise.race([p1, p2])
+    .then(result => console.log(result));
+```
+
+Output:
+
+```text
+API 2
+```
+
+## 8.10 Promise.any()
+
+Returns the first successfully fulfilled Promise.
+
+```javascript
+const p1 = Promise.reject("Server 1 failed");
+
+const p2 = new Promise(resolve => {
+    setTimeout(() => resolve("Server 2 success"), 2000);
+});
+
+const p3 = new Promise(resolve => {
+    setTimeout(() => resolve("Server 3 success"), 1000);
+});
+
+Promise.any([p1, p2, p3])
+    .then(result => console.log(result));
+```
+
+Output:
+
+```text
+Server 3 success
+```
+
+If all Promises reject, Promise.any() rejects with an AggregateError.
+
+### Difference Between Promise Methods
+
+| Method | Behavior |
+|---|---|
+| Promise.all() | Fulfills when all fulfill; rejects when one rejects |
+| Promise.allSettled() | Waits for every Promise to settle |
+| Promise.race() | Returns the first settled result |
+| Promise.any() | Returns the first fulfilled result |
+
+---
+
+# 9. Fetch API in JavaScript
+
+### Definition
+
+The Fetch API is used to make HTTP requests and communicate with external servers or REST APIs.
+
+It returns a Promise.
+
+Example API:
+
+```text
+https://jsonplaceholder.typicode.com/users
+```
+
+## 9.1 Basic Fetch Example
+
+```javascript
+let promise = fetch(
+    "https://jsonplaceholder.typicode.com/users"
+);
+
+console.log(promise);
+```
+
+The fetch() function returns a Promise.
+
+## 9.2 Fetch API Using then()
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/users/1")
+
+    .then(response => {
+        return response.json();
+    })
+
+    .then(data => {
+        console.log("Employee Details:");
+        console.log(data);
+    })
+
+    .catch(error => {
+        console.log("Something went wrong:", error);
+    });
+```
+
+### Explanation
+
+1. fetch() sends an HTTP GET request.
+2. It returns a Promise.
+3. The first then() receives the Response object.
+4. response.json() parses the response body and returns another Promise.
+5. The second then() receives the parsed JavaScript object.
+6. catch() handles rejected Promises.
+
+**Important:** Fetch does not reject its Promise just because the server returns HTTP 404 or 500. We must check response.ok.
+
+## 9.3 Improved Fetch Example with Error Handling
+
+```javascript
+fetch("https://jsonplaceholder.typicode.com/users/1")
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("HTTP Error: " + response.status);
+        }
+
+        return response.json();
+
+    })
+
+    .then(user => {
+
+        console.log("Name:", user.name);
+        console.log("Email:", user.email);
+        console.log("City:", user.address.city);
+
+    })
+
+    .catch(error => {
+
+        console.log("Error:", error.message);
+
+    });
+```
+
+---
+
+# 10. Async and Await in JavaScript
+
+### Definition
+
+Async and Await are modern JavaScript features introduced in ES2017 (ES8) to handle asynchronous operations in a more readable way.
+
+They are built on top of Promises.
+
+Common use cases:
+
+- REST API calls
+- Payment processing
+- Database operations
+- Timers
+- File operations
+
+## 10.1 What is async?
+
+The async keyword is used before a function declaration.
+
+**Important rule: An async function always returns a Promise.**
+
+Even if we return a normal value, JavaScript automatically wraps that value inside a fulfilled Promise.
+
+Example 1: Normal function
+
+```javascript
+function getData() {
+    return "Hello JavaScript";
+}
+
+let result = getData();
+
+console.log(result);
+```
+
+Output:
+
+```text
+Hello JavaScript
+```
+
+Example 2: Async function
+
+```javascript
+async function getData() {
+    return "Hello JavaScript";
+}
+
+let result = getData();
+
+console.log(result);
+```
+
+Output:
+
+```text
+Promise { 'Hello JavaScript' }
+```
+
+To retrieve the actual value:
+
+```javascript
+async function getData() {
+    return "Hello JavaScript";
+}
+
+getData().then(data => {
+    console.log(data);
+});
+```
+
+Output:
+
+```text
+Hello JavaScript
+```
+
+## 10.2 What is await?
+
+The await keyword is used to wait for a Promise to settle.
+
+When the Promise fulfills, await evaluates to its fulfilled value.
+
+It is normally used inside an async function.
+
+Example:
+
+```javascript
+function getData() {
+
+    return new Promise((resolve, reject) => {
+
+        setTimeout(() => {
+            resolve("Data received successfully!");
+        }, 3000);
+
+    });
+
+}
+
+async function displayData() {
+
+    console.log("Fetching data...");
+
+    let result = await getData();
+
+    console.log(result);
+
+    console.log("Execution completed");
+
+}
+
+displayData();
+```
+
+Output:
+
+```text
+Fetching data...
+
+// After 3 seconds
+
+Data received successfully!
+
+Execution completed
+```
+
+### How does it work?
+
+1. getData() returns a Promise.
+2. await getData() waits for the Promise to settle.
+3. After three seconds, the Promise fulfills.
+4. The resolved value is assigned to result.
+5. The next statement executes.
+
+**Important interview point:**
+
+await does not block the entire JavaScript application. It pauses the execution of the current async function while other JavaScript work can continue.
+
+## 10.3 Fetch API Using Async and Await
+
+Let's retrieve employee details from a REST API.
+
+```javascript
+async function getEmployees() {
+
+    console.log("Fetching employee details...");
+
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/users"
+    );
+
+    const employees = await response.json();
+
+    console.log(employees);
+
+}
+
+getEmployees();
+```
+
+### Explanation
+
+First await:
+
+```javascript
+const response = await fetch(API_URL);
+```
+
+- Sends an HTTP request.
+- Waits for the server response.
+- Stores the Response object.
+
+Second await:
+
+```javascript
+const employees = await response.json();
+```
+
+- Parses the response body as JSON.
+- Waits for parsing to complete.
+- Stores the employee data.
+
+## 10.4 Async/Await with Error Handling
+
+We use try-catch to handle errors.
+
+```javascript
+async function getEmployees() {
+
+    try {
+
+        console.log("Fetching employee details...");
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch employees");
+        }
+
+        const employees = await response.json();
+
+        employees.forEach(emp => {
+            console.log(emp.name);
+        });
+
+    } catch (error) {
+
+        console.log("Error:", error.message);
+
+    }
+
+}
+
+getEmployees();
+```
+
+**Important:**
+- try contains code that may fail.
+- catch handles errors.
+- throw is used to explicitly throw an error.
+- finally can execute cleanup code regardless of success or failure.
+
+---
+
+# 11. Promise vs Async/Await
+
+Let's implement the same functionality in two different ways.
+
+Scenario: Fetch student details from an API.
+
+## 11.1 Using Promises (.then and .catch)
+
+```javascript
+console.log("Fetching user details...");
+
+fetch("https://jsonplaceholder.typicode.com/users/1")
+
+    .then(response => {
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch user");
+        }
+
+        return response.json();
+
+    })
+
+    .then(user => {
+
+        console.log("User Details:");
+
+        console.log("Name: " + user.name);
+
+        console.log("Email: " + user.email);
+
+        console.log("City: " + user.address.city);
+
+    })
+
+    .catch(error => {
+
+        console.log("Something went wrong:", error.message);
+
+    });
+
+console.log("Other operations are executing...");
+```
+
+## 11.2 Using Async and Await
+
+```javascript
+async function getUserDetails() {
+
+    try {
+
+        console.log("Fetching user details...");
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/users/1"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch user");
+        }
+
+        const user = await response.json();
+
+        console.log("User Details:");
+
+        console.log("Name: " + user.name);
+
+        console.log("Email: " + user.email);
+
+        console.log("City: " + user.address.city);
+
+    } catch (error) {
+
+        console.log("Something went wrong:", error.message);
+
+    }
+
+}
+
+getUserDetails();
+
+console.log("Other operations are executing...");
+```
+
+## 11.3 Comparison
+
+| Promise | Async/Await |
+|---|---|
+| Uses then() | Uses await |
+| Uses catch() | Usually uses try-catch |
+| Uses Promise chaining | Looks like sequential code |
+| Can become difficult with complex chains | Generally easier to read |
+| Returns a Promise when using Promise APIs | Async function always returns a Promise |
+| Good for composing operations | Good for sequential asynchronous logic |
+
+**Important:** Async/Await is not a replacement for Promises. Async/Await uses Promises internally and provides a cleaner syntax for working with them.
+
+---
+
+# 12. Real-Time Scenario: Complete E-Commerce Order Processing
+
+Let's implement an order processing workflow using Promises.
+
+Business flow:
+
+1. Create order.
+2. Process payment.
+3. Update inventory.
+4. Ship order.
+5. Send notification.
+
+```javascript
+function createOrder(product) {
+
+    return new Promise((resolve, reject) => {
+
+        console.log("Creating order...");
+
+        setTimeout(() => {
+
+            resolve({
+                orderId: 101,
+                product: product,
+                amount: 50000
+            });
+
+        }, 1000);
+
+    });
+
+}
+
+function processPayment(order) {
+
+    return new Promise((resolve, reject) => {
+
+        console.log("Processing payment...");
+
+        setTimeout(() => {
+
+            resolve({
+                ...order,
+                paymentStatus: "SUCCESS"
+            });
+
+        }, 1000);
+
+    });
+
+}
+
+function updateInventory(order) {
+
+    return new Promise((resolve, reject) => {
+
+        console.log("Updating inventory...");
+
+        setTimeout(() => {
+
+            resolve({
+                ...order,
+                inventoryStatus: "UPDATED"
+            });
+
+        }, 1000);
+
+    });
+
+}
+
+function shipOrder(order) {
+
+    return new Promise((resolve, reject) => {
+
+        console.log("Shipping order...");
+
+        setTimeout(() => {
+
+            resolve({
+                ...order,
+                shippingStatus: "SHIPPED"
+            });
+
+        }, 1000);
+
+    });
+
+}
+
+function sendNotification(order) {
+
+    return new Promise((resolve, reject) => {
+
+        console.log("Sending notification...");
+
+        setTimeout(() => {
+
+            resolve("Order confirmation sent!");
+
+        }, 1000);
+
+    });
+
+}
+
+// Promise chaining
+
+createOrder("Laptop")
+
+    .then(order => {
+        return processPayment(order);
+    })
+
+    .then(order => {
+        return updateInventory(order);
+    })
+
+    .then(order => {
+        return shipOrder(order);
+    })
+
+    .then(order => {
+        return sendNotification(order);
+    })
+
+    .then(message => {
+        console.log(message);
+        console.log("Order processing completed!");
+    })
+
+    .catch(error => {
+        console.log("Order failed:", error);
+    });
+```
+
+## 12.1 Same Scenario Using Async/Await
+
+```javascript
+async function processOrder() {
+
+    try {
+
+        let order = await createOrder("Laptop");
+
+        console.log("Order Created:", order);
+
+        order = await processPayment(order);
+
+        console.log("Payment Completed");
+
+        order = await updateInventory(order);
+
+        console.log("Inventory Updated");
+
+        order = await shipOrder(order);
+
+        console.log("Order Shipped");
+
+        let message = await sendNotification(order);
+
+        console.log(message);
+
+        console.log("Order processing completed!");
+
+    } catch (error) {
+
+        console.log("Order failed:", error);
+
+    }
+
+}
+
+processOrder();
+```
+
+**Teaching point:**
+
+The same business requirement can be implemented using callbacks, Promises and Async/Await.
+
+This helps us understand how JavaScript handles asynchronous operations and why modern applications commonly use Promises with Async/Await.
+
+---
+
+# 13. Important JavaScript Interview Questions
+
+**1. Is JavaScript synchronous or asynchronous?**
+
+JavaScript executes normal code synchronously using a single main thread in typical browser environments. It supports asynchronous operations through browser APIs, the event loop, Promises and other mechanisms.
+
+**2. What is the difference between undefined and null?**
+
+- undefined means a variable has not been assigned a value.
+- null represents the intentional absence of a value.
+
+**3. What is the difference between == and ===?**
+
+- == compares after type conversion when necessary.
+- === compares without automatic type conversion.
+
+**4. What is a callback?**
+
+A function passed as an argument to another function.
+
+**5. What is Callback Hell?**
+
+Deeply nested callbacks that make code difficult to read and maintain.
+
+**6. What is Inversion of Control?**
+
+A situation where a function hands over control of an operation or callback execution to another component.
+
+**7. What is a Promise?**
+
+An object representing the eventual result or failure of an asynchronous operation.
+
+**8. What are the three states of a Promise?**
+
+- Pending
+- Fulfilled
+- Rejected
+
+**9. What is the difference between then() and catch()?**
+
+- then() handles fulfillment (and can also handle rejection if its second callback is provided).
+- catch() handles rejection.
+
+**10. What is async?**
+
+A keyword that makes a function return a Promise.
+
+**11. What is await?**
+
+A keyword that pauses the current async function until the awaited Promise settles.
+
+**12. Does await block the entire JavaScript application?**
+
+No. It pauses only the current async function, allowing other JavaScript work to continue.
+
+**13. What is the Fetch API?**
+
+A browser API used to make HTTP requests and communicate with servers.
+
+**14. Does fetch() return a Promise?**
+
+Yes.
+
+**15. Does fetch() reject for HTTP 404 or 500?**
+
+No. We need to check response.ok and throw an error when appropriate.
+
+**16. Difference between Promise.all() and Promise.allSettled()?**
+
+- Promise.all() rejects when any input Promise rejects.
+- Promise.allSettled() waits for all input Promises to settle.
+
+**17. Difference between Promise.race() and Promise.any()?**
+
+- Promise.race() returns the first settled result.
+- Promise.any() returns the first fulfilled result.
+
+---
+
+# 14. Practical Assignments for Students
+
+Try implementing these programs without referring to the notes.
+
+### Beginner Level
+
+1. Write a program to identify whether a number is even or odd.
+2. Find the largest of three numbers.
+3. Print numbers from 1 to 100 using a for loop.
+4. Reverse a string using a loop.
+5. Find the sum of all elements in an array.
+
+### Intermediate Level
+
+6. Use map() to multiply every array element by 5.
+7. Use filter() to find employees whose salaries are greater than 40,000.
+8. Use find() to search for an employee using employee ID.
+9. Use reduce() to calculate the total shopping cart amount.
+10. Create a callback-based calculator.
+
+### Advanced Level
+
+11. Implement an order processing application using callbacks.
+12. Convert the callback-based application into Promise chaining.
+13. Implement the same application using Async/Await.
+14. Fetch all users from a REST API and display their names.
+15. Implement error handling using try-catch.
+16. Fetch three independent APIs using Promise.all().
+17. Use Promise.allSettled() to process multiple API responses.
+18. Implement a timeout mechanism using Promise.race().
+
+---
+
+# 15. Quick Revision – Complete Learning Flow
+
+| Topic | Key Concept |
+|---|---|
+| Data Types | Types of values |
+| Operators | Performing operations |
+| Loops | Repeated execution |
+| Array Methods | Processing collections |
+| Callbacks | Passing functions as arguments |
+| Callback Hell | Nested callbacks |
+| Inversion of Control | Delegating control |
+| Promises | Managing asynchronous results |
+| then() | Handling fulfillment |
+| catch() | Handling rejection |
+| finally() | Cleanup after settlement |
+| Promise.all() | Waiting for all Promises |
+| Fetch API | Making HTTP requests |
+| Async | Always returns a Promise |
+| Await | Waits for a Promise to settle |
+| Try-Catch | Error handling |
+
+## Final Takeaway
+
+Understand the evolution of asynchronous JavaScript:
+
+**Callbacks → Callback Hell → Promises → Promise Chaining → Async/Await**
+
+This progression is especially important when working with modern frontend frameworks like React and backend services through REST APIs.
+
+**Practice the examples by executing them in the browser console or VS Code. Understanding the execution flow is more important than memorizing definitions.**
+------------------------------------------------------------------------------
+# DOM Manipulation in JavaScript – Complete Notes
+
+## 1. What is DOM?
+
+DOM stands for **Document Object Model**.
+
+The DOM is a programming interface provided by the browser that represents an HTML document as a tree-like structure of objects.
+
+JavaScript uses the DOM to:
+- Access HTML elements.
+- Modify HTML content.
+- Change CSS styles.
+- Add or remove HTML elements.
+- Handle user interactions.
+- Dynamically update webpages.
+
+### Example
+
+HTML:
+
+```html
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h1 id="heading">Welcome to JavaScript</h1>
+
+</body>
+</html>
+```
+
+JavaScript:
+
+```javascript
+document.getElementById("heading").innerHTML =
+    "Welcome to DOM Manipulation";
+```
+
+Output:
+
+The heading changes to:
+
+Welcome to DOM Manipulation.
+
+### Important Components
+
+- document: Represents the HTML document.
+- window: Represents the browser window.
+- DOM: Represents the document as objects and nodes.
+- JavaScript: Interacts with the DOM to modify webpage content.
+
+**Important:** The browser parses HTML and constructs the DOM tree. JavaScript can then interact with this tree through the document object.
+
+---
+
+## 2. Understanding DOM Tree
+
+Consider the following HTML:
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DOM Example</title>
+</head>
+<body>
+
+    <h1>Welcome</h1>
+
+    <p>Hello JavaScript</p>
+
+</body>
+</html>
+```
+
+The browser creates a DOM tree similar to this:
+
+```text
+Document
+   |
+   HTML
+   |
+   |------ HEAD
+   |         |
+   |         TITLE
+   |
+   |------ BODY
+             |
+             |------ H1
+             |        |
+             |      Welcome
+             |
+             |------ P
+                      |
+                 Hello JavaScript
+```
+
+### Types of DOM Nodes
+
+1. Document Node – Represents the entire document.
+2. Element Node – Represents HTML elements such as div, p, h1.
+3. Text Node – Represents text inside elements.
+4. Attribute Node
